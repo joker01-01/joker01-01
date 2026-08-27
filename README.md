@@ -21,7 +21,7 @@ A skill/workflow for AI coding agents to keep working while I am away: inspect p
 
 **Focus:** autonomous review loops · bounded execution · tests/checks · project continuity · morning handoff
 
-### Power of Belief / 相信的力量 — next product
+### Power of Belief — next product
 
 A Web + Android + iOS product built around a lightweight daily affirmation habit: receive one sentence each day, read it silently or aloud, and check in.
 
