@@ -48,12 +48,11 @@ Vague tasks become testable specs. Implementation stays inside those bounds. Rev
 | --- | --- |
 | [RAG Mini](https://github.com/joker01-01/rag-mini) | Minimal RAG pipeline: files → Markdown → bge-m3 → Chroma → DeepSeek answers with citations |
 | [Comment Battle Arena](https://github.com/joker01-01/comment-battle-arena) | Deterministic Canvas physics, seeded battles, skills, and creator tooling in TypeScript |
-| [Awesome Cursor Skills](https://github.com/joker01-01/awesome-cursor-skills) | Forked curated list of Cursor agent skills — ecosystem study, not an original product |
 
 ## How the work fits together
 
 ```text
-AI Agent Engineering     Plan-Build-Judge · Cursor Skills
+AI Agent Engineering     Plan-Build-Judge
 AI Application           Night Notes · RAG Mini
 AI Evaluation / Automate AI Model Leaderboard
 Software Engineering     Comment Battle Arena
@@ -121,12 +120,11 @@ The through-line is reliability: specify the job, bound the model, verify with e
 | --- | --- |
 | [RAG Mini](https://github.com/joker01-01/rag-mini) | 最小完整 RAG：文件 → Markdown → bge-m3 → Chroma → 带引用的 DeepSeek 回答 |
 | [Comment Battle Arena](https://github.com/joker01-01/comment-battle-arena) | TypeScript Canvas 确定性物理、种子对战、技能和创作工具 |
-| [Awesome Cursor Skills](https://github.com/joker01-01/awesome-cursor-skills) | Cursor Agent Skill 精选列表的 fork，用来跟踪生态，不是原创系统 |
 
 ## 项目怎么连成一条线
 
 ```text
-AI Agent 工程            Plan-Build-Judge · Cursor Skills
+AI Agent 工程            Plan-Build-Judge
 AI 应用工程              Night Notes · RAG Mini
 AI 评测 / 自动化         AI Model Leaderboard
 通用软件工程             Comment Battle Arena
