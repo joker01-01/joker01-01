@@ -2,63 +2,51 @@
 
 **AI Agent & Automation Engineer**
 
-### How do we make AI useful when nobody is watching it?
+I like turning questions into software.
 
-That is the question I keep coming back to.
+Lately, most of those questions are about AI agents: **how much autonomy should they have, how should they verify their work, and what should happen when nobody is watching?**
 
-A model can generate code, answer questions, or call tools. The harder part is making the whole system reliable: knowing what it is allowed to do, when it should stop, how it verifies its work, what happens when something fails, and what evidence it leaves for a human.
+## Exploring now
 
-Most of what I build is an attempt to answer some part of that problem.
+### Night Mode Skill
 
-## What I'm building now
+> **Can an AI keep working safely after I leave?**
 
-### Night Mode Skill — AI that keeps working after I leave
+I want to hand a coding agent a project at night and come back to real, reviewable progress in the morning. Night Mode explores bounded autonomous work: inspect project state, continue only where it is safe, run checks, stop on uncertainty, and leave an evidence-based handoff.
 
-What if I could give a coding agent a project at night, close the laptop, and review real progress the next morning?
+`bounded autonomy` · `verification` · `project continuity` · `handoff`
 
-Night Mode is my current experiment in **bounded autonomous work**. The agent should be able to inspect project state, review unfinished work, continue where it is safe to continue, run checks, and leave a clear morning handoff — without silently expanding the task or pretending something passed when it did not.
+### Power of Belief / 相信的力量
 
-`autonomous review` · `bounded execution` · `verification` · `project continuity` · `handoff`
+> **How small can an interaction be and still become a habit?**
 
-### Power of Belief — a deliberately small product
+A Web + Android + iOS product built around one tiny daily ritual: one sentence, read silently or aloud, then check in and come back tomorrow.
 
-I am also building something very different: a Web + Android + iOS product around a tiny daily ritual.
+`Web` · `Android` · `iOS` · `habit loop` · `product design`
 
-One sentence a day. Read it silently or aloud. Check in. Come back tomorrow.
-
-The interesting question here is almost the opposite of Night Mode: **how small can an interaction be and still become a useful product habit?**
-
-`cross-platform` · `habit loop` · `product design` · `Web / Android / iOS`
-
-## Things I've built along the way
+## Selected builds
 
 ### [Cursor Plan-Build-Judge](https://github.com/joker01-01/cursor-plan-build-judge)
 
-While working with coding agents, I kept seeing the same failure modes: they start implementing too early, drift from the request, and then judge their own work from a summary.
+> **How do you stop coding agents from drifting?**
 
-So I built a reusable workflow around three explicit stages:
-
-**Planner → Builder → Judge**
-
-The task becomes a testable spec first. Implementation stays inside approved bounds. Review looks at repository evidence — diffs, files, logs, tests — rather than the agent saying “done”.
+A reusable **Planner → Builder → Judge** workflow. Turn vague requests into testable specs, keep implementation inside approved bounds, and judge the result from repository evidence instead of the agent saying “done”.
 
 `spec-first` · `approval gates` · `bounded execution` · `evidence-based review`
 
 ### [Night Notes](https://github.com/joker01-01/night-notes)
 
-Night Notes explores another reliability question: **what should still work when the AI does not?**
+> **What should still work when the AI doesn't?**
 
-It is a local-first reflection app built with Flutter and FastAPI. Notes stay in local SQLite storage, the model is optional, and the core product continues to work when the network or LLM is unavailable.
+A local-first reflection app built with Flutter and FastAPI. Notes stay in local storage, AI is optional, and the core product still works when the model or network is unavailable.
 
-The goal was not to build another chatbot wrapper. The product has its own interaction model, storage, privacy boundaries, fallbacks, tests, and documented product constraints.
-
-`Flutter` · `FastAPI` · `SQLite` · `local-first` · `LLM providers` · `tests` · `Docker`
+`Flutter` · `FastAPI` · `SQLite` · `local-first` · `tests` · `Docker`
 
 ### [AI Model Leaderboard](https://github.com/joker01-01/ai-model-leaderboard)
 
-Model evaluation has a different failure mode: when data does not line up, it is tempting to fill the gap with something “close enough”.
+> **What should a system do when the data doesn't line up?**
 
-This project takes the opposite approach. It matches benchmark data to exact model versions, writes missing or ambiguous matches into a validation report, opens a review PR, and publishes only after a human checks the result.
+Match benchmark data to exact model versions, leave ambiguous results unresolved, generate a validation report, open a review PR, and publish only after a human checks it.
 
 I would rather leave a score blank than make one look more certain than it is.
 
@@ -66,33 +54,16 @@ I would rather leave a score blank than make one look more certain than it is.
 
 `React` · `TypeScript` · `data pipeline` · `GitHub Actions` · `human-in-the-loop`
 
-### [RAG Mini](https://github.com/joker01-01/rag-mini)
+## More
 
-A deliberately small RAG system: heterogeneous files → Markdown → heading-based chunks → bge-m3 → Chroma → DeepSeek answers with citations.
+- [**RAG Mini**](https://github.com/joker01-01/rag-mini) — a deliberately small RAG pipeline where ingestion, retrieval, grounding, citations, and limitations stay visible.
+- [**Comment Battle Arena**](https://github.com/joker01-01/comment-battle-arena) — a TypeScript / Canvas battle simulator with deterministic physics, seeded matches, skills, animation, and creator tooling.
 
-I kept it minimal so the retrieval path, grounding behavior, and limitations stay visible instead of disappearing behind a framework.
+## How I like to build
 
-`Python` · `bge-m3` · `Chroma` · `DeepSeek` · `citations`
-
-## Outside the AI thread
-
-### [Comment Battle Arena](https://github.com/joker01-01/comment-battle-arena)
-
-A TypeScript / Canvas battle simulator with deterministic physics, seeded matches, configurable characters, skills, animation, and creator tooling.
-
-I keep projects like this around because software engineering should still be software engineering even when there is no LLM in the loop.
-
-## The thread connecting these projects
-
-Across all of them, I care about a few recurring ideas:
-
-- **Autonomy needs boundaries.** A useful agent should know what it may do, when to stop, and how to hand control back.
-- **Verification matters more than confidence.** “Looks right” is not the same as evidence.
-- **Failure should be designed for.** A product should know what happens when the model, network, or data is unavailable.
-- **Humans should stay in the loop where uncertainty matters.** Especially around evaluation, publishing, and irreversible changes.
-- **The LLM is a component, not the product.** The workflow around it is usually where most of the engineering lives.
-
-## Tools I use
+- **Autonomy needs boundaries.** Know what may happen, when to stop, and when to hand control back.
+- **Verification beats confidence.** “Looks right” is not evidence.
+- **The LLM is a component, not the product.** Most of the engineering lives in the workflow around it.
 
 `Python` · `TypeScript` · `FastAPI` · `Flutter` · `React` · `SQLite` · `GitHub Actions` · `LLM APIs` · `RAG`
 
@@ -103,24 +74,20 @@ Across all of them, I care about a few recurring ideas:
 
 我是 ShangWu，方向是 **AI Agent 与自动化工程**。
 
-我最近一直在研究一个问题：
+我喜欢把一个问题变成可以运行的软件。最近最关心的是：**AI 应该拥有多少自主权、怎样验证自己的工作，以及没有人在旁边盯着它时应该怎么办。**
 
-**当没有人在旁边盯着 AI 时，怎样让它依然可靠地工作？**
+### 现在在做
 
-模型会写代码、调用工具已经不稀奇。更难的是让整个系统知道边界、知道什么时候停止、知道怎么验证结果、失败以后怎么办，以及最后给人留下什么可检查的证据。
+- **Night Mode Skill** — 能不能把项目晚上交给 AI，第二天早上回来看到真实、可检查的进展？目标是在明确边界内自主审查、继续工作、运行检查，遇到不确定就停止，并留下交接证据。
+- **相信的力量** — Web + Android + iOS 三端产品。问题很简单：一个交互可以小到什么程度，仍然能够形成长期习惯？每天一句，默念或朗读，完成打卡，第二天再回来。
 
-我现在主要在做两件事：
+### 已经做过
 
-- **Night Mode Skill**：让 AI 在夜间无人值守时，在明确边界内审查项目、继续工作、运行检查，并在第二天留下可验证的交接结果。
-- **相信的力量**：Web + Android + iOS 三端产品。每天一句，可以默念或朗读，然后完成当天打卡。我想验证一个非常小的交互能不能形成长期习惯。
+- **Plan-Build-Judge** — coding agent 怎么避免越做越偏？用 Planner → Builder → Judge、审批门和真实证据约束执行。
+- **Night Notes / 夜记** — AI 不可用时产品还能不能成立？因此采用本地优先、模型可选和失败兜底。
+- **AI Model Leaderboard** — 数据对不上怎么办？版本不确定就留空，不拿“差不多”的数据补齐；自动同步后先生成审核 PR，再由人工发布。
+- **RAG Mini** — 保留一条尽量小、透明、容易理解的 RAG 链路。
 
-已经公开的项目里：
-
-- **Plan-Build-Judge** 研究如何用 Planner → Builder → Judge、审批门和真实证据约束 coding agent。
-- **Night Notes / 夜记** 研究“AI 不可用时，产品还能不能成立”，因此采用本地优先和可选 LLM。
-- **AI Model Leaderboard** 研究数据可靠性：版本对不上宁可留空，也不拿相近数据补齐；自动同步后先生成审核 PR，再由人工发布。
-- **RAG Mini** 保留一条尽量透明、可理解的最小 RAG 链路。
-
-这些项目背后的主线不是“用了多少 AI”，而是：**边界、验证、失败处理、人工接管和真实产品化。**
+我反复关注的其实是三件事：**边界、验证、产品本身。**
 
 </details>
