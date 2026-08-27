@@ -2,66 +2,99 @@
 
 **AI Agent & Automation Engineer**
 
-I build reliable AI systems for real-world workflows — from agent execution and evaluation to local-first products, automation pipelines, and RAG.
+### How do we make AI useful when nobody is watching it?
 
-`Python` · `TypeScript` · `FastAPI` · `Flutter` · `React` · `LLM` · `RAG` · `GitHub Actions`
+That is the question I keep coming back to.
 
-## What I work on
+A model can generate code, answer questions, or call tools. The harder part is making the whole system reliable: knowing what it is allowed to do, when it should stop, how it verifies its work, what happens when something fails, and what evidence it leaves for a human.
 
-- **Agent engineering** — planning, bounded autonomy, verification, handoff, project continuity
-- **Workflow automation** — scheduled jobs, data validation, review pipelines, human-in-the-loop publishing
-- **LLM applications** — provider abstraction, local-first design, optional AI, fail-soft fallbacks
-- **RAG systems** — heterogeneous file ingestion, retrieval, grounded answers, citations
+Most of what I build is an attempt to answer some part of that problem.
 
-## Building now
+## What I'm building now
 
-### Night Mode Skill — in development
+### Night Mode Skill — AI that keeps working after I leave
 
-A skill/workflow for AI coding agents to keep working while I am away: inspect project state, review unfinished work, continue only within predefined boundaries, verify the result, and leave an evidence-based handoff for the next morning.
+What if I could give a coding agent a project at night, close the laptop, and review real progress the next morning?
 
-**Focus:** autonomous review loops · bounded execution · tests/checks · project continuity · morning handoff
+Night Mode is my current experiment in **bounded autonomous work**. The agent should be able to inspect project state, review unfinished work, continue where it is safe to continue, run checks, and leave a clear morning handoff — without silently expanding the task or pretending something passed when it did not.
 
-### Power of Belief — next product
+`autonomous review` · `bounded execution` · `verification` · `project continuity` · `handoff`
 
-A Web + Android + iOS product built around a lightweight daily affirmation habit: receive one sentence each day, read it silently or aloud, and check in.
+### Power of Belief — a deliberately small product
 
-**Focus:** cross-platform product engineering · habit loop · simple daily interaction · product design
+I am also building something very different: a Web + Android + iOS product around a tiny daily ritual.
 
-## Selected work
+One sentence a day. Read it silently or aloud. Check in. Come back tomorrow.
 
-### [Night Notes](https://github.com/joker01-01/night-notes)
+The interesting question here is almost the opposite of Night Mode: **how small can an interaction be and still become a useful product habit?**
 
-Local-first AI reflection app built with Flutter and FastAPI. Notes stay in local SQLite storage; AI is optional and the product continues to work when the model or network is unavailable.
+`cross-platform` · `habit loop` · `product design` · `Web / Android / iOS`
 
-**Engineering:** local-first architecture · secure local key storage · pluggable backend LLM providers · tests · Docker
-
-### [AI Model Leaderboard](https://github.com/joker01-01/ai-model-leaderboard)
-
-AI model evaluation platform with an automated data pipeline and human review before publication.
-
-**Engineering:** exact model-version matching · validation reports · scheduled GitHub Actions · review PRs · GitHub Pages
-
-[Live site](https://joker01-01.github.io/ai-model-leaderboard/)
+## Things I've built along the way
 
 ### [Cursor Plan-Build-Judge](https://github.com/joker01-01/cursor-plan-build-judge)
 
-Reusable workflow for coding agents: **Planner → Builder → Judge**. Vague tasks become testable specs, implementation stays within approved bounds, and review is based on repository evidence rather than self-reported completion.
+While working with coding agents, I kept seeing the same failure modes: they start implementing too early, drift from the request, and then judge their own work from a summary.
 
-**Agent design:** spec-first · approval gates · bounded execution · evidence-based review
+So I built a reusable workflow around three explicit stages:
 
-## More projects
+**Planner → Builder → Judge**
 
-| Project | Focus |
-| --- | --- |
-| [RAG Mini](https://github.com/joker01-01/rag-mini) | Files → Markdown → bge-m3 → Chroma → grounded DeepSeek answers with citations |
-| [Comment Battle Arena](https://github.com/joker01-01/comment-battle-arena) | TypeScript Canvas battle engine, deterministic physics, seeded matches, skills, creator tooling |
+The task becomes a testable spec first. Implementation stays inside approved bounds. Review looks at repository evidence — diffs, files, logs, tests — rather than the agent saying “done”.
 
-## Engineering principles
+`spec-first` · `approval gates` · `bounded execution` · `evidence-based review`
 
-- Make model behavior **checkable**, not just plausible.
-- Use autonomy inside explicit boundaries, with clear stop conditions and handoff.
-- Keep humans in the loop where matching, evaluation, or publication can be wrong.
-- Treat the LLM as one component of the product, not the product itself.
+### [Night Notes](https://github.com/joker01-01/night-notes)
+
+Night Notes explores another reliability question: **what should still work when the AI does not?**
+
+It is a local-first reflection app built with Flutter and FastAPI. Notes stay in local SQLite storage, the model is optional, and the core product continues to work when the network or LLM is unavailable.
+
+The goal was not to build another chatbot wrapper. The product has its own interaction model, storage, privacy boundaries, fallbacks, tests, and documented product constraints.
+
+`Flutter` · `FastAPI` · `SQLite` · `local-first` · `LLM providers` · `tests` · `Docker`
+
+### [AI Model Leaderboard](https://github.com/joker01-01/ai-model-leaderboard)
+
+Model evaluation has a different failure mode: when data does not line up, it is tempting to fill the gap with something “close enough”.
+
+This project takes the opposite approach. It matches benchmark data to exact model versions, writes missing or ambiguous matches into a validation report, opens a review PR, and publishes only after a human checks the result.
+
+I would rather leave a score blank than make one look more certain than it is.
+
+[Live site](https://joker01-01.github.io/ai-model-leaderboard/)
+
+`React` · `TypeScript` · `data pipeline` · `GitHub Actions` · `human-in-the-loop`
+
+### [RAG Mini](https://github.com/joker01-01/rag-mini)
+
+A deliberately small RAG system: heterogeneous files → Markdown → heading-based chunks → bge-m3 → Chroma → DeepSeek answers with citations.
+
+I kept it minimal so the retrieval path, grounding behavior, and limitations stay visible instead of disappearing behind a framework.
+
+`Python` · `bge-m3` · `Chroma` · `DeepSeek` · `citations`
+
+## Outside the AI thread
+
+### [Comment Battle Arena](https://github.com/joker01-01/comment-battle-arena)
+
+A TypeScript / Canvas battle simulator with deterministic physics, seeded matches, configurable characters, skills, animation, and creator tooling.
+
+I keep projects like this around because software engineering should still be software engineering even when there is no LLM in the loop.
+
+## The thread connecting these projects
+
+Across all of them, I care about a few recurring ideas:
+
+- **Autonomy needs boundaries.** A useful agent should know what it may do, when to stop, and how to hand control back.
+- **Verification matters more than confidence.** “Looks right” is not the same as evidence.
+- **Failure should be designed for.** A product should know what happens when the model, network, or data is unavailable.
+- **Humans should stay in the loop where uncertainty matters.** Especially around evaluation, publishing, and irreversible changes.
+- **The LLM is a component, not the product.** The workflow around it is usually where most of the engineering lives.
+
+## Tools I use
+
+`Python` · `TypeScript` · `FastAPI` · `Flutter` · `React` · `SQLite` · `GitHub Actions` · `LLM APIs` · `RAG`
 
 <details>
 <summary><strong>中文简介</strong></summary>
@@ -70,19 +103,24 @@ Reusable workflow for coding agents: **Planner → Builder → Judge**. Vague ta
 
 我是 ShangWu，方向是 **AI Agent 与自动化工程**。
 
-我关注的是把真实工作流做成可以运行、验证和维护的软件系统，包括 Agent 工作流、LLM 应用、自动化数据管道和 RAG。
+我最近一直在研究一个问题：
 
-**目前正在做：**
+**当没有人在旁边盯着 AI 时，怎样让它依然可靠地工作？**
 
-- **Night Mode Skill**：让 AI 在夜间、无人值守时，在明确边界内自行审查项目、继续工作、执行检查，并在第二天留下可验证的交接结果。
-- **相信的力量**：Web + Android + iOS 三端产品。围绕“每天一句”建立轻量习惯，可以默念或读出来，然后完成当天打卡。
+模型会写代码、调用工具已经不稀奇。更难的是让整个系统知道边界、知道什么时候停止、知道怎么验证结果、失败以后怎么办，以及最后给人留下什么可检查的证据。
 
-**已公开的主要作品：**
+我现在主要在做两件事：
 
-- **Night Notes / 夜记**：本地优先的 AI 应用，Flutter + FastAPI，模型可选，网络或模型不可用时仍能完成核心流程。
-- **AI Model Leaderboard**：自动同步数据、精确版本匹配、生成审核 PR，并由人工确认后发布的模型评测平台。
-- **Cursor Plan-Build-Judge**：Planner → Builder → Judge 的 Agent 工作流，用规格、边界和真实证据约束 AI 编码过程。
+- **Night Mode Skill**：让 AI 在夜间无人值守时，在明确边界内审查项目、继续工作、运行检查，并在第二天留下可验证的交接结果。
+- **相信的力量**：Web + Android + iOS 三端产品。每天一句，可以默念或朗读，然后完成当天打卡。我想验证一个非常小的交互能不能形成长期习惯。
 
-当前重点：**可靠 Agent、AI 工作流自动化、跨端 AI 产品、LLM 评测。**
+已经公开的项目里：
+
+- **Plan-Build-Judge** 研究如何用 Planner → Builder → Judge、审批门和真实证据约束 coding agent。
+- **Night Notes / 夜记** 研究“AI 不可用时，产品还能不能成立”，因此采用本地优先和可选 LLM。
+- **AI Model Leaderboard** 研究数据可靠性：版本对不上宁可留空，也不拿相近数据补齐；自动同步后先生成审核 PR，再由人工发布。
+- **RAG Mini** 保留一条尽量透明、可理解的最小 RAG 链路。
+
+这些项目背后的主线不是“用了多少 AI”，而是：**边界、验证、失败处理、人工接管和真实产品化。**
 
 </details>
