@@ -1,5 +1,12 @@
 # ShangWu
 
+![Focus: AI Agents](https://img.shields.io/badge/Focus-AI%20Agents-D97706?style=flat-square)
+![Engineering: Automation](https://img.shields.io/badge/Engineering-Automation-0A7E8C?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Principle: Bounded Autonomy](https://img.shields.io/badge/Principle-Bounded%20Autonomy-6A1B9A?style=flat-square)
+![Review: Evidence Based](https://img.shields.io/badge/Review-Evidence%20Based-2EA44F?style=flat-square)
+
 **AI Agent & Automation Engineer**
 
 I like turning questions into software.
